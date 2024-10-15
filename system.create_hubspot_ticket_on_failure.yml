@@ -5,7 +5,7 @@ tasks:
     type: io.kestra.plugin.hubspot.tickets.Create
     apiKey: my_api_key
     subject: Workflow failed
-    content: "{{ execution.id }} has failed on {{ taskrun.startDate }}"
+    content: "{{ trigger.executionId }} has failed on {{ taskrun.startDate }}"
     stage: 3
     priority: HIGH
 triggers:
@@ -46,6 +46,7 @@ extend:
 
     namespace: company.team
 
+
     tasks:
       - id: always_fails
         type: io.kestra.plugin.core.execution.Fail
@@ -53,9 +54,9 @@ extend:
 
 
     Whenever you run the `failure_flow`, it will trigger an execution of the
-    `create_ticket_on_failure` flow. As a result, a new ticket will be created
-    in Hubspot helping you track failed workflows interacting with customer data
-    alongside other customer tickets.
+    `create_hubspot_ticket_on_failure` flow. As a result, a new ticket will be
+    created in Hubspot helping you track failed workflows interacting with
+    customer data alongside other customer tickets.
   tags:
     - System
     - Notifications
